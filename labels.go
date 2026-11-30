@@ -11,11 +11,12 @@ import (
 
 // Labels are the words of the invoice, in the payer's language.
 type Labels struct {
-	Invoice, Number, IssuedOn, DueOn, BillTo                        string
-	Item, UnitPrice, Quantity, Discount, Amount                     string
-	Subtotal, Discounts, Total                                      string
-	PaymentDetails, Bank, Branch, Account, Holder, IBAN, SWIFT, Pix string
-	Notes                                                           string
+	Invoice, Number, IssuedOn, DueOn, BillTo                         string
+	Item, UnitPrice, Quantity, Discount, Amount                      string
+	Subtotal, Discounts, Total                                       string
+	PaymentDetails, Holder, Location, Bank, BankAddress, SWIFT, IBAN string
+	Routing, Branch, Account                                         string
+	Notes                                                            string
 	// Months are January to December.
 	Months [12]string
 	// DateLayout writes a date with {day}, {month} and {year}.
@@ -37,7 +38,8 @@ var labels = map[string]Labels{
 		Item: "Item", UnitPrice: "Unit price", Quantity: "Qty", Discount: "Discount", Amount: "Amount",
 		Subtotal: "Subtotal", Discounts: "Discounts", Total: "Total",
 		PaymentDetails: "Payment details", Bank: "Bank", Branch: "Branch", Account: "Account",
-		Holder: "Account holder", IBAN: "IBAN", SWIFT: "SWIFT", Pix: "Pix", Notes: "Notes",
+		Holder: "Account holder", IBAN: "IBAN", SWIFT: "SWIFT", Notes: "Notes",
+		Location: "Location", BankAddress: "Bank address", Routing: "Routing",
 		Months: [12]string{"January", "February", "March", "April", "May", "June", "July",
 			"August", "September", "October", "November", "December"},
 		DateLayout: "{month} {day}, {year}",
@@ -47,7 +49,8 @@ var labels = map[string]Labels{
 		Item: "Item", UnitPrice: "Preço unitário", Quantity: "Qtd.", Discount: "Desconto", Amount: "Valor",
 		Subtotal: "Subtotal", Discounts: "Descontos", Total: "Total",
 		PaymentDetails: "Dados para pagamento", Bank: "Banco", Branch: "Agência", Account: "Conta",
-		Holder: "Titular", IBAN: "IBAN", SWIFT: "SWIFT", Pix: "Pix", Notes: "Observações",
+		Holder: "Titular", IBAN: "IBAN", SWIFT: "SWIFT", Notes: "Observações",
+		Location: "Localização", BankAddress: "Endereço do banco", Routing: "Routing (ABA)",
 		Months: [12]string{"janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
 			"agosto", "setembro", "outubro", "novembro", "dezembro"},
 		DateLayout: "{day} de {month} de {year}",
@@ -57,7 +60,8 @@ var labels = map[string]Labels{
 		Item: "Concepto", UnitPrice: "Precio unitario", Quantity: "Cant.", Discount: "Descuento", Amount: "Importe",
 		Subtotal: "Subtotal", Discounts: "Descuentos", Total: "Total",
 		PaymentDetails: "Datos de pago", Bank: "Banco", Branch: "Sucursal", Account: "Cuenta",
-		Holder: "Titular", IBAN: "IBAN", SWIFT: "SWIFT", Pix: "Pix", Notes: "Notas",
+		Holder: "Titular", IBAN: "IBAN", SWIFT: "SWIFT", Notes: "Notas",
+		Location: "Ubicación", BankAddress: "Dirección del banco", Routing: "Routing (ABA)",
 		Months: [12]string{"enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
 			"agosto", "septiembre", "octubre", "noviembre", "diciembre"},
 		DateLayout: "{day} de {month} de {year}",

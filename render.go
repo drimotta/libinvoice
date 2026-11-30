@@ -198,8 +198,9 @@ func (r renderer) issuer() {
 	l, b := r.s.labels, r.p.Issuer.Banking
 	var banking []string
 	for _, f := range []struct{ label, value string }{
-		{l.Bank, b.Bank}, {l.Branch, b.Branch}, {l.Account, b.Account}, {l.Holder, b.Holder},
-		{l.IBAN, b.IBAN}, {l.SWIFT, b.SWIFT}, {l.Pix, b.Pix},
+		{l.Holder, b.Holder}, {l.Location, b.Location}, {l.Bank, b.Bank}, {l.BankAddress, b.BankAddress},
+		{l.SWIFT, b.SWIFT}, {l.IBAN, b.IBAN}, {l.Routing, b.Routing}, {l.Branch, b.Branch},
+		{l.Account, b.Account},
 	} {
 		if f.value != "" {
 			banking = append(banking, f.label+": "+f.value)

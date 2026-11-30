@@ -45,13 +45,16 @@ type Issuer struct {
 // Banking holds where the payer sends the money. Only the fields that are
 // set are printed.
 type Banking struct {
-	Bank    string `json:"bank,omitempty"`
-	Branch  string `json:"branch,omitempty"`
-	Account string `json:"account,omitempty"`
-	Holder  string `json:"holder,omitempty"`
-	IBAN    string `json:"iban,omitempty"`
-	SWIFT   string `json:"swift,omitempty"`
-	Pix     string `json:"pix,omitempty"`
+	Holder string `json:"holder,omitempty"`
+	// Location is where the account holder is, as banks ask for it.
+	Location    string `json:"location,omitempty"`
+	Bank        string `json:"bank,omitempty"`
+	BankAddress string `json:"bank_address,omitempty"`
+	SWIFT       string `json:"swift,omitempty"`
+	IBAN        string `json:"iban,omitempty"`
+	Routing     string `json:"routing,omitempty"`
+	Branch      string `json:"branch,omitempty"`
+	Account     string `json:"account,omitempty"`
 }
 
 // Item is one line of the invoice.

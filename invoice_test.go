@@ -118,7 +118,7 @@ func TestEnglishAndDollarsByDefault(t *testing.T) {
 		"INVOICE", "2026-0042", "November 30, 2026", "December 10, 2026",
 		"Bill to", "Example Corp", "Consulting", "$150.00", "$6,000.00",
 		"Discounts", "-$345.67", "Total", "$18,000.00",
-		"Banco Exemplo", "EXMPBRSP", "Rua das Acácias, 10", "Thank you.",
+		"Banco Exemplo", "EXMPBRSP", "Av. Paulista, 1000", "Location: São Paulo, Brazil", "Rua das Acácias, 10", "Thank you.",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("missing %q in:\n%s", want, out)
@@ -211,9 +211,9 @@ func TestDueBeforeIssueIsAProblem(t *testing.T) {
 
 func TestBankingIsOptionalAndOnlyFilledFieldsShow(t *testing.T) {
 	p := example(t)
-	p.Issuer.Banking = Banking{Pix: "contato@example.com"}
+	p.Issuer.Banking = Banking{Routing: "026009593"}
 	out := text(t, render(t, p))
-	if !strings.Contains(out, "contato@example.com") || strings.Contains(out, "SWIFT") {
+	if !strings.Contains(out, "Routing: 026009593") || strings.Contains(out, "SWIFT") {
 		t.Errorf("banking:\n%s", out)
 	}
 	p.Issuer.Banking = Banking{}

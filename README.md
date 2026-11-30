@@ -19,7 +19,8 @@ if errors.As(err, &v) {
 
 - `Params` holds the number, the issue and due dates (`YYYY-MM-DD`), the
   issuer (name, document, address lines, an SVG logo the caller has already
-  sanitized, and banking fields), the payer, the items and optional notes.
+  sanitized, and banking fields: holder, location, bank, bank address,
+  SWIFT, IBAN, routing, branch and account, each printed only when set), the payer, the items and optional notes.
   `testdata/invoice.json` shows the JSON form.
 - Each item has its own `discount_cents`. When any item has a discount, the
   table gets a discount column and the totals show the subtotal, the
