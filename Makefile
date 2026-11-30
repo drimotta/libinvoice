@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-only
+.PHONY: test
+test:
+	go vet ./...
+	@unformatted=`gofmt -l .`; if [ -n "$$unformatted" ]; then echo "gofmt: $$unformatted"; exit 1; fi
+	go test ./...
