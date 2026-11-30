@@ -52,20 +52,44 @@ func text(t *testing.T, pdf []byte) string {
 	return string(out)
 }
 
+// The table in invoice-cli.md, row by row.
+func TestCurrencyFormatFollowsTheSpec(t *testing.T) {
+	cases := []struct {
+		symbol      string
+		groupSize   int
+		grouper     string
+		decimalSize int
+		decimalSep  string
+		in          int64
+		want        string
+	}{
+		{"JPY", 0, "", 0, "", 12345, "JPY12345"},
+		{"BRL", 3, ".", 2, ",", 1234567, "BRL12.345,67"},
+		{"USD", 3, ",", 2, ".", 1234567, "USD12,345.67"},
+	}
+	for _, tc := range cases {
+		c := Currency{Symbol: tc.symbol, Grouper: tc.grouper, GroupSize: tc.groupSize,
+			DecimalSeparator: tc.decimalSep, DecimalSize: tc.decimalSize}
+		if got := c.Format(tc.in); got != tc.want {
+			t.Errorf("%+v %d: got %q want %q", c, tc.in, got, tc.want)
+		}
+	}
+}
+
 func TestCurrencyFormat(t *testing.T) {
 	cases := []struct {
 		c    Currency
 		in   int64
 		want string
 	}{
-		{Currency{Symbol: "¥", DecimalSize: 0}, 12345, "¥12345"},
-		{BRL, 1234567, "R$ 12.345,67"},
-		{USD, 1234567, "$12,345.67"},
-		{USD, 5, "$0.05"},
-		{USD, 123456, "$1,234.56"},
-		{USD, 100000, "$1,000.00"},
-		{USD, -2500, "-$25.00"},
-		{EUR, 99, "€0,99"},
+		{BRL, 1234567, "BRL12.345,67"},
+		{USD, 1234567, "USD12,345.67"},
+		{USD, 5, "USD0.05"},
+		{USD, 123456, "USD1,234.56"},
+		{USD, 100000, "USD1,000.00"},
+		{USD, -2500, "-USD25.00"},
+		{EUR, 99, "EUR0,99"},
+		{Currency{Symbol: "X", Grouper: " ", GroupSize: 2, DecimalSize: 0}, 1234567, "X1 23 45 67"},
 	}
 	for _, tc := range cases {
 		if got := tc.c.Format(tc.in); got != tc.want {
@@ -116,8 +140,8 @@ func TestEnglishAndDollarsByDefault(t *testing.T) {
 	out := text(t, render(t, example(t)))
 	for _, want := range []string{
 		"INVOICE", "2026-0042", "November 30, 2026", "December 10, 2026",
-		"Bill to", "Example Corp", "Consulting", "$150.00", "$6,000.00",
-		"Discounts", "-$345.67", "Total", "$18,000.00",
+		"Bill to", "Example Corp", "Consulting", "USD150.00", "USD6,000.00",
+		"Discounts", "-USD345.67", "Total", "USD18,000.00",
 		"Banco Exemplo", "EXMPBRSP", "Av. Paulista, 1000", "Location: São Paulo, Brazil", "Rua das Acácias, 10", "Thank you.",
 	} {
 		if !strings.Contains(out, want) {
@@ -128,7 +152,7 @@ func TestEnglishAndDollarsByDefault(t *testing.T) {
 
 func TestThePayersLanguageAndCurrency(t *testing.T) {
 	out := text(t, render(t, example(t), WithCurrency(BRL), WithLabels(LabelsFor("pt-BR"))))
-	for _, want := range []string{"FATURA", "30 de novembro de 2026", "Vencimento", "R$ 18.000,00", "Agência", "Descontos"} {
+	for _, want := range []string{"FATURA", "30 de novembro de 2026", "Vencimento", "BRL18.000,00", "Agência", "Descontos"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("pt-BR: missing %q in:\n%s", want, out)
 		}

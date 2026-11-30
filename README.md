@@ -26,7 +26,7 @@ if errors.As(err, &v) {
   table gets a discount column and the totals show the subtotal, the
   discounts and the total.
 - `Currency` writes cents with its symbol, grouping and decimals
-  (`BRL.Format(1234567)` is `R$ 12.345,67`). `USD`, `BRL` and `EUR` are
+  (`BRL.Format(1234567)` is `BRL12.345,67`, as in invoice-cli.md). `USD`, `BRL` and `EUR` are
   built in, and `CurrencyByCode` looks them up. USD is the default.
 - `LabelsFor` gives the words and date format for `en-US` (the default),
   `pt-BR` or `es-LA`, so the PDF follows the payer's language.
